@@ -14,6 +14,8 @@ The provider’s status remains visible when a reviewer assigns an owner or reco
 
 ## Boundaries and tradeoffs
 
-The app serves a bounded replay API and applies a request limit. The demo uses fixtures for every provider and stores review notes in the browser session. A production setup would need authenticated provider ingestion, shared rate limits, and a durable audit trail.
+The app serves a bounded replay API and applies a request limit. Replay providers use fixtures and review notes stay in the browser session. A production setup would need authenticated provider ingestion, shared rate limits, and a durable audit trail.
+
+Outside the replay, reviewers can load public USGS observations and plot their distance from fictional sites. They can also open an npm audit or Trivy report in the browser to see findings by severity. A nearby earthquake gives a reason to check telemetry. The site names and readings are invented.
 
 I use a chart to make the trend visible and keep readable counts and statuses beside it. The reporting design notes treat awareness and classification as separate timestamps so a reviewer can assess the relevant rule. The prototype leaves that assessment and any submission to the reviewer.
