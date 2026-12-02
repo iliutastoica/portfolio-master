@@ -1,8 +1,12 @@
 # Iliuta Stoica’s portfolio
 
-Public case studies from my software engineering portfolio. Each study describes the work, the decisions behind it, and what I verified.
+I build and modernize web applications. These two Next.js case studies show how I designed the workflow, where state lives, and how I checked failure and recovery.
 
-- [Incident Desk](case-studies/incident-desk.md) — a standalone prototype for reviewing simulated alerts and preparing a human handoff.
-- [Fulfilment Workbench](case-studies/fulfilment-workbench.md) — a device-order demo that makes stock shortages, handoff and activation recovery visible.
+| Case study | What you can inspect |
+| --- | --- |
+| [Incident Desk](case-studies/incident-desk.md) | Alert queue, source evidence, a human review, and the resulting Jira draft |
+| [Fulfilment Workbench](case-studies/fulfilment-workbench.md) | A shortage that preserves stock, a reservation and handoff, and an activation retry |
 
-The application source lives in separate private repositories. This index contains the public case studies.
+Each case includes a flow diagram, screenshots from a running build, and the checks behind them. The screenshots use demo data. The source repositories and interactive builds are private.
+
+[More projects on the portfolio](https://iliutastoica.github.io/work/)
