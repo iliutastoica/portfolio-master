@@ -1,24 +1,35 @@
 # Fulfilment Workbench
 
-I built a Next.js demo to make it clear what can happen next on a device order. A queue shows the orders at each stage. The selected order shows the units on hand, the reservations and the stock still available.
+**My role:** I designed the order state model and built the Next.js queue, inventory view, exception states, and activity history.
 
-## From request to activation
+I wanted someone working an order to see which action is available and what it will do to stock. The demo shows units on hand, reserved, and available beside the order.
+
+![Fulfilment Workbench showing a failed reservation for eight sensors when only five are available](images/fulfilment-shortage.webp)
+
+## Demo walkthrough
+
+1. Open **Review order** from the stock-shortage notice. Order FW-1041 asks for eight sensors and has five available. **Reserve stock** reports the shortage and leaves inventory unchanged.
+2. On FW-1042, reserving three gateways reduces available stock from nine to six. Dispatch leaves six on hand, zero reserved, and six available.
+3. Open handed-over order FW-1037 and select **Activate device**. After the simulated timeout, use **Retry activation**. The activity list preserves the timeout and shows the confirmation below it.
+
+![Order activity shows an activation timeout followed by a confirmed retry](images/fulfilment-activation.webp)
+
+## Order and inventory rules
 
 ```mermaid
 flowchart LR
-  Q[Queued] --> R[Reserve stock]
-  R --> H[Dispatch or collect]
-  H --> A[Activate device]
-  A --> C[Complete]
-  A -->|Timeout| T[Retry activation]
-  T --> C
-  R -->|Cancel before handoff| S[Release reservation]
+  Q[Queued] -->|Enough stock| R[Reserved]
+  Q -->|Shortage: stock unchanged| Q
+  R -->|Dispatch or collect| H[Handed over]
+  R -->|Cancel and release stock| X[Cancelled]
+  H -->|Timeout: retry available| H
+  H -->|Activation confirmed| C[Complete]
 ```
 
-The shortage example asks for eight sensors when only five are available. The reservation is rejected and the stock stays unchanged. A successful reservation lowers available stock. Dispatch or collection removes the reserved units from stock. Cancellation before handoff releases them.
+I put the transition rules in a TypeScript function shared by the controls and the tests. The function can reject a repeated handoff before it moves stock again. Keeping inventory in the browser makes the flow easy to reproduce with a reset. A shared inventory service would need atomic reservations and a durable server-side audit record.
 
-Handoff and activation are separate. The first activation attempt in the demo times out. The retry adds a confirmation to the order’s activity history, so the operator can see both outcomes.
+## What I verified
 
-## What the demo covers
-
-Orders, items and operational events are invented. The state lives in a single browser tab. A shared inventory service would need to enforce the same rules in a transaction and retain an audit record on the server.
+- In Chromium, the shortage left stock unchanged. Retrying activation preserved both activity entries in order.
+- Five repository tests cover reservation and one-time handoff, an unchanged shortage, inventory history, cancellation, and retry.
+- Orders, items, and operational events are synthetic. The screenshots document the demo’s behavior.

@@ -1,21 +1,37 @@
 # Incident Desk
 
-## What I built
+**My role:** I designed and built this Next.js prototype, including the replay endpoint, alert queue, evidence view, and handoff drafts.
 
-I wanted a reviewer to answer three questions quickly. Which service is affected? What does the source actually say? Who should take the next action?
+I built the desk around three questions an on-call reviewer needs to answer: which service is affected, what did the source report, and who should take the next action? The replay uses fixtures based on Google Cloud Monitoring, Security Command Center, Alertmanager, Grafana, and MQTT event formats.
 
-I built a Next.js desk with a searchable alert queue, a replay clock, and a detail pane for source evidence and human triage. The queue uses synthetic records shaped like Google Cloud Monitoring incidents, Security Command Center findings, Alertmanager and Grafana alerts, and MQTT service health events.
+![Incident Desk queue with filters, replay clock, source counts and a selected alert](images/incident-queue.webp)
 
-## From signal to handoff
+## Demo walkthrough
 
-A reviewer can narrow the queue by severity or source and use the trend chart to see how the replay develops. A synthetic traffic surge is shown as a suspected DDoS signal. The reviewer still has to establish the impact and decide whether it is an incident.
+1. Open a signal from the queue. The detail pane keeps its source ID, provider state, timestamps, and evidence together.
+2. Enter an owner and a decision under **Human triage**, then select **Save review**. Saving changes the review and keeps the provider state visible.
+3. Choose **Jira** under **Action draft**. The resulting text carries the source ID, owner, and decision. The reviewer can also choose Teams or Confluence and copy the draft for manual handoff.
 
-The provider’s status remains visible when a reviewer assigns an owner or records a decision. From that review, the desk prepares drafts for Teams, Jira or Confluence. A person checks the draft and sends it through the destination system.
+![Jira action draft with a simulated source record, demo assignee and review decision](images/incident-handoff.webp)
 
-## Boundaries and tradeoffs
+## How the replay works
 
-The app serves a bounded replay API and applies a request limit. Replay providers use fixtures and review notes stay in the browser session. A production setup would need authenticated provider ingestion, shared rate limits, and a durable audit trail.
+```mermaid
+flowchart LR
+  A[Synthetic provider events] --> B[Validate and normalize]
+  B --> C[Select replay tick]
+  C --> D[Next.js read-only route handler]
+  D --> E[Filter queue and inspect source evidence]
+  E --> F[Record review in browser tab]
+  F --> G[Prepare a draft for manual handoff]
+```
 
-Outside the replay, reviewers can load public USGS observations and plot their distance from fictional sites. They can also open an npm audit or Trivy report in the browser to see findings by severity. A nearby earthquake gives a reason to check telemetry. The site names and readings are invented.
+I kept source state separate from review state so an acknowledgement cannot read like “the service recovered.” The replay keeps later events out of earlier snapshots. The route validates the tick, disables caching, and applies a process-local request budget. That keeps the prototype small. Multiple server instances would need a shared quota, and a production workflow would need authenticated ingestion and durable review history.
 
-I use a chart to make the trend visible and keep readable counts and statuses beside it. The reporting design notes treat awareness and classification as separate timestamps so a reviewer can assess the relevant rule. The prototype leaves that assessment and any submission to the reviewer.
+The desk also has an earthquake view using public USGS observations and fictional site locations, plus browser-side summaries for selected npm audit and Trivy reports. These inputs help a reviewer decide what to inspect next.
+
+## What I verified
+
+- Ran the Next.js build locally and followed the review flow in Chromium. Saving a review left the source facts intact, and the generated Jira draft included the entered owner and decision.
+- Eighteen repository tests cover replay ordering, provider state mapping, duplicate alerts, request bounds and rate-limit responses, and geospatial and audit-input handling.
+- The screens show a synthetic replay. They provide no evidence of a production incident, an external handoff, or an operational outcome.
