@@ -24,7 +24,8 @@ The case studies contain flow diagrams and screenshots captured from working bui
 | Project | What you can try |
 | --- | --- |
 | [WCAG UI Standards](https://iliutastoica.github.io/wcag-2.2-ui-standards/) | Compare keyboard and focus behavior in Radix and BeeQ. [Source and tests](https://github.com/iliutastoica/wcag-2.2-ui-standards). |
-| [Bucharest Metro in 3D](https://iliutastoica.github.io/work/bucharest-metro-3d/) | Inspect metro lines, station connections, and lift markers. [GeoLibre export guide](https://github.com/iliutastoica/GeoLibre-gis-platform/tree/main/docs/examples/bucharest-metro). |
+| [MetroSense](https://iliutastoica.github.io/work/metrosense-platform/) | See the mobile station and layer controls. Run the synthetic GTFS-Realtime decoder tests from the [public repository](https://github.com/iliutastoica/metrosense-release) or download [v0.1.0](https://github.com/iliutastoica/metrosense-release/releases/tag/v0.1.0). |
+| [Bucharest Metro in 3D](https://iliutastoica.github.io/work/bucharest-metro-3d/) | Inspect lines, stations, and lift markers in MapLibre. Follow the [GeoLibre project notes](case-studies/bucharest-metro-3d.md) to generate a 3D route map or a simulated train timeline. |
 | [Modular Frontend Integration](https://iliutastoica.github.io/work/modular-frontend-integration/) | See how a host shell can handle an independently released module. |
 | [Cross-border Payments](https://iliutastoica.github.io/work/cross-border-payments/) | Read how I planned the Ember-to-Next.js migration and organized the verification work. |
 | [Frontend examples](examples/) | Inspect the Wonderland lettering animation and four CodePen adaptations with hosted previews. |
