@@ -1,0 +1,23 @@
+---
+interface Props { standalone?: boolean }
+const { standalone = false } = Astro.props;
+---
+<div class:list={['lab-demo', 'lab-box', standalone && 'lab-box-standalone']}>
+  {!standalone && <span class="lab-number">05 / layout</span>}
+  <fieldset class="lab-box-controls">
+    <legend>Explore the box model</legend>
+    <label><input type="radio" name="box-layer" value="margin" aria-describedby="box-margin-description" checked /> Margin</label>
+    <label><input type="radio" name="box-layer" value="border" aria-describedby="box-border-description" /> Border</label>
+    <label><input type="radio" name="box-layer" value="padding" aria-describedby="box-padding-description" /> Padding</label>
+    <label><input type="radio" name="box-layer" value="content" aria-describedby="box-content-description" /> Content</label>
+  </fieldset>
+  <div class="lab-box-diagram" aria-hidden="true">
+    <div class="lab-box-margin"><span>margin</span><div class="lab-box-border"><span>border</span><div class="lab-box-padding"><span>padding</span><div class="lab-box-content">content</div></div></div></div>
+  </div>
+  <div class="lab-box-feedback">
+    <p id="box-margin-description" class="box-margin-description">Margin creates space outside the border.</p>
+    <p id="box-border-description" class="box-border-description">Border surrounds the padding and content.</p>
+    <p id="box-padding-description" class="box-padding-description">Padding creates space inside the border.</p>
+    <p id="box-content-description" class="box-content-description">Content is the space for text and other elements.</p>
+  </div>
+</div>

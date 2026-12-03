@@ -14,6 +14,12 @@ I built the desk around three questions an on-call reviewer needs to answer: whi
 
 ![Jira action draft with a simulated source record, demo assignee and review decision](images/incident-handoff.webp)
 
+## Earthquakes near infrastructure
+
+The map uses sample earthquakes around a fictional CDN site. The 3D columns encode magnitude. The distance list and simulated uptime metrics sit beside the map so an operator can identify which site's telemetry to check. A flat view exposes the same events.
+
+![Incident Desk earthquake overlay with magnitude columns and a distance-sorted event list](images/incident-earthquake-3d.webp)
+
 ## How the replay works
 
 ```mermaid
