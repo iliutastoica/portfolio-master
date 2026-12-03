@@ -1,0 +1,51 @@
+---
+interface Props { standalone?: boolean }
+const { standalone = false } = Astro.props;
+---
+<article class:list={['palette-studio', !standalone && 'lab-card']}>
+  <div class="lab-demo palette-demo">
+    <svg viewBox="0 0 440 280" aria-hidden="true" focusable="false">
+      <path class="palette-plane" d="M-30 10 440-24 483 216 69 273Z"/>
+      <path class="palette-room-shadow" d="M111 49 323 70 362 210 84 228Z" transform="translate(4 8)"/>
+      <path class="palette-room" d="M111 49 323 70 362 210 84 228Z"/>
+      <path class="palette-desk" d="M104 213h246M149 213l-7 33m162-33 7 33" />
+      <rect class="palette-screen" x="165" y="105" width="137" height="91" rx="8"/>
+      <path class="palette-desk" d="M234 197v15m-25 0h50"/>
+      <path class="palette-details" d="M185 131h64m-64 15h92m-92 15h51"/>
+      <path class="palette-lamp" d="M114 163h37l-10-39h-17z"/>
+      <path class="palette-desk" d="M132 165v47"/>
+      <circle class="palette-lamp" cx="334" cy="112" r="10"/>
+    </svg>
+    <fieldset class="palette-controls">
+      <legend>Scene colour</legend>
+      <label><input name="studio-palette" type="radio" value="blue" checked /> Blue</label>
+      <label><input name="studio-palette" type="radio" value="ochre" /> Red ochre</label>
+    </fieldset>
+  </div>
+  {!standalone && <div class="lab-copy">
+    <h2>Colour-changing studio</h2>
+    <p>Switch the palette to change the angled backdrop, lamp, and display accents together.</p>
+    <p><a href="/labs/color-changing-menu-svg/">Open studio demo</a></p>
+    <p><a href="https://codepen.io/iliutastoica/pen/oNGGPGL">Original CodePen</a></p>
+  </div>}
+</article>
+
+<style>
+  .palette-demo{--studio-colour:var(--palette-primary-80);display:flex;flex-direction:column;justify-content:center;min-height:300px;height:auto;padding-bottom:12px}
+  .palette-demo:has(input[value="ochre"]:checked){--studio-colour:var(--palette-accent)}
+  svg{width:100%;height:auto;max-height:270px}
+  .palette-plane,.palette-lamp{fill:var(--studio-colour)}
+  .palette-room-shadow{fill:var(--palette-primary-100);opacity:.2}
+  .palette-room{fill:var(--palette-primary-20)}
+  .palette-screen{fill:var(--palette-primary-100)}
+  .palette-desk,.palette-details{fill:none;stroke-width:4;stroke-linecap:round}
+  .palette-desk{stroke:var(--palette-primary-100)}
+  .palette-details{stroke:var(--palette-white)}
+  .palette-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;border:0;padding:0 12px;margin:0}
+  .palette-controls legend{margin:auto;font-size:var(--text-xs);font-weight:600}
+  .palette-controls label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+  .palette-controls input{accent-color:var(--color-text)}
+  @media(prefers-reduced-motion:no-preference){
+    :global(html[data-page-motion="running"]) :is(.palette-plane,.palette-lamp){transition:fill var(--motion-duration-base) var(--motion-ease-out)}
+  }
+</style>

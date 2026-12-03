@@ -1,0 +1,30 @@
+html { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; box-sizing: border-box; background: #10233a; color: #f8fafc; font: 1rem/1.6 system-ui, sans-serif; }
+main { width: min(100%, 34rem); }
+.scene { display: grid; min-height: 10rem; place-items: center; background: #25364c; border-radius: 1rem; }
+.mark { color: #ffd58a; font: bold clamp(1.7rem, 8vw, 3.5rem) Georgia, serif; }
+.scene:hover .mark, .scene:focus-visible .mark { animation: AnimateLogo 3s ease-in-out; }
+.scene:focus-visible { outline: 3px solid #ffd58a; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .scene:hover .mark, .scene:focus-visible .mark { animation: none; }
+}
+@keyframes AnimateLogo {
+  0% {
+    -webkit-filter: brightness(1) contrast(1);
+    -moz-filter: brightness(1) contrast(1);
+    -o-filter: brightness(1) contrast(1);
+    filter: brightness(1) contrast(1);
+  }
+  50% {
+    -webkit-filter: brightness(1.5) contrast(1.1);
+    -moz-filter: brightness(1.5) contrast(1.1);
+    -o-filter: brightness(1.5) contrast(1.1);
+    filter: brightness(1.5) contrast(1.1);
+  }
+  100% {
+    -webkit-filter: brightness(1) contrast(1);
+    -moz-filter: brightness(1) contrast(1);
+    -o-filter: brightness(1) contrast(1);
+    filter: brightness(1) contrast(1);
+  }
+}
